@@ -14,7 +14,6 @@ public final class MainActivity extends Activity {
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
 
-    WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
     webView = new WebView(this);
     WebSettings settings = webView.getSettings();
     settings.setJavaScriptEnabled(true);
