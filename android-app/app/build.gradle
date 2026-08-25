@@ -1,0 +1,48 @@
+plugins {
+  id 'com.android.application'
+}
+
+android {
+  namespace 'jp.kd138.lifelog'
+  compileSdk 35
+
+  defaultConfig {
+    applicationId 'jp.kd138.lifelog'
+    minSdk 24
+    targetSdk 35
+    versionCode 1
+    versionName '1.0.0'
+  }
+
+  buildTypes {
+    release {
+      minifyEnabled false
+      proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+    }
+  }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+}
+
+tasks.register('syncWebAssets', Copy) {
+  from(rootProject.projectDir.parentFile) {
+    include 'index.html'
+    include 'life-log-v2.html'
+    include 'life-log-v2.css'
+    include 'life-log-v2.js'
+    include 'life-log-v2-sw.js'
+    include 'life-log-v2.webmanifest'
+    include 'life-log-icon.svg'
+    include 'life-log-icon-192.png'
+    include 'life-log-icon-512.png'
+  }
+  into layout.projectDirectory.dir('src/main/assets/www')
+  includeEmptyDirs = false
+}
+
+tasks.named('preBuild').configure {
+  dependsOn(tasks.named('syncWebAssets'))
+}
