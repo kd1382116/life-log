@@ -1,0 +1,24 @@
+{
+  "id": "./life-log-v2.html",
+  "name": "Life Log｜毎日の記録と予定",
+  "short_name": "Life Log",
+  "description": "予定、収支、タスク、習慣、時間を一つにまとめる個人用ライフログアプリ",
+  "lang": "ja",
+  "start_url": "./life-log-v2.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "background_color": "#f4f6fb",
+  "theme_color": "#2563eb",
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "life-log-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "life-log-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "life-log-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "今日の管理", "short_name": "今日", "url": "./life-log-v2.html#today", "icons": [{ "src": "life-log-icon-192.png", "sizes": "192x192" }] },
+    { "name": "収支を記録", "short_name": "収支", "url": "./life-log-v2.html#money", "icons": [{ "src": "life-log-icon-192.png", "sizes": "192x192" }] }
+  ]
+}
